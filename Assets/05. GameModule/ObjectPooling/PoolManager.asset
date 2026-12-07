@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11b024700314617876f07240083504a, type: 3}
+  m_Name: PoolManager
+  m_EditorClassIdentifier: Assembly-CSharp::_02._Script.ObjectPooling.PoolManagerSO
+  itemList:
+  - {fileID: 11400000, guid: cde652e3d1327544b98831229fbb380b, type: 2}
+  - {fileID: 11400000, guid: 764673068bcadda4cb5354e856b36f13, type: 2}
+  - {fileID: 11400000, guid: c9b2fe2fae435bc409b50472d2827dea, type: 2}
+  - {fileID: 11400000, guid: 8ff83bf34697ee74bbd4b9c4cd7387db, type: 2}
+  - {fileID: 11400000, guid: 8e967728f40954d45a193d0f149cda6b, type: 2}
+  - {fileID: 11400000, guid: a2983a66d8360054fa40bdeca79164b3, type: 2}
+  - {fileID: 11400000, guid: eea4025740686b24ebdd056ce74d7a10, type: 2}
+  - {fileID: 11400000, guid: 912440c4797885047a0c68c616954a22, type: 2}
+  - {fileID: 11400000, guid: 55f0b81efdad6064f889f664444c980f, type: 2}
+  - {fileID: 11400000, guid: 9a047bda36ab91e4a878aaa4d5f2f753, type: 2}
+  - {fileID: 11400000, guid: f3b1e68a7f12fe0498bb55f1d86c0bcc, type: 2}
+  - {fileID: 11400000, guid: 09994031b44e5ad47bca165ef362cc82, type: 2}

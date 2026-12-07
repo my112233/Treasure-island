@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 714a5a3ea4307874795803164790123a, type: 3}
+  m_Name: SFXListSO
+  m_EditorClassIdentifier: Assembly-CSharp::SFXListSO
+  sfxClasses:
+  - type: 0
+    clip: {fileID: 8300000, guid: fd9b2f0c43b39d143a2af1704393b28a, type: 3}
+  - type: 1
+    clip: {fileID: 8300000, guid: 22a262b2b7903d84b90957519f4cd3ee, type: 3}
+  - type: 2
+    clip: {fileID: 8300000, guid: 0839426d21537dc48a0fa60888f99552, type: 3}
+  - type: 3
+    clip: {fileID: 8300000, guid: b35be20f06cfcc84bb69e7d504267117, type: 3}

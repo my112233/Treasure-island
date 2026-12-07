@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0900ddf04c484756a376caafdcb5dbc8, type: 3}
+  m_Name: PlayerWalk
+  m_EditorClassIdentifier: Assembly-CSharp::_02._Script.AgentModule.FSM.State.StateSO
+  stateName: Walk
+  className: _02._Script.Player.State.PlayerWalkState
+  assetIndex: 1
+  actionAnim:
+  - targetAction: 0
+    isGrabAnim: 0
+    animParam: {fileID: 11400000, guid: 70d2e922dc3f25145a00dd14f086f042, type: 2}
+  - targetAction: 0
+    isGrabAnim: 1
+    animParam: {fileID: 11400000, guid: 9d6937aabb1c0614cb15c73bb3b8f5a3, type: 2}

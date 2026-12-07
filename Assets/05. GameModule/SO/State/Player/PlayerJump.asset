@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0900ddf04c484756a376caafdcb5dbc8, type: 3}
+  m_Name: PlayerJump
+  m_EditorClassIdentifier: Assembly-CSharp::_02._Script.AgentModule.FSM.State.StateSO
+  stateName: Jump
+  className: _02._Script.Player.State.PlayerJumpState
+  assetIndex: 2
+  actionAnim:
+  - targetAction: 0
+    isGrabAnim: 0
+    animParam: {fileID: 11400000, guid: fb0f534c4e760fb42940c70034808c6e, type: 2}
+  - targetAction: 2
+    isGrabAnim: 0
+    animParam: {fileID: 11400000, guid: 26759e11791ebc744a7510dc09ba5c97, type: 2}
+  - targetAction: 3
+    isGrabAnim: 0
+    animParam: {fileID: 11400000, guid: c68c775632f02b1488482b74011a241c, type: 2}
+  - targetAction: 0
+    isGrabAnim: 1
+    animParam: {fileID: 11400000, guid: aa811154c57c78244934e8250a7b2b0d, type: 2}
