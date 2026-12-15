@@ -18,6 +18,7 @@ namespace _02._Script.Player.State
             _player.InputSystem.OnJumpKeyPressed += HandleJumpChanged;
             _player.InputSystem.OnAttackKeyPressed += HandleGrabbing;
             _player.InputSystem.OnRunKeyPressed += HandleRunning;
+            _swimModule.OnEnterWater -= HandleWater;
             _controlMovement.SetMoveDirection(Vector2.zero);
         }
 
@@ -33,6 +34,7 @@ namespace _02._Script.Player.State
             _player.InputSystem.OnJumpKeyPressed -= HandleJumpChanged;
             _player.InputSystem.OnAttackKeyPressed -= HandleGrabbing;
             _player.InputSystem.OnRunKeyPressed -= HandleRunning;
+            _swimModule.OnEnterWater -= HandleWater;
             base.Exit();
         }
 
@@ -61,6 +63,11 @@ namespace _02._Script.Player.State
         private void HandleRunning()
         {
             _player.ChangeState(PlayerStates.RUN, 0.1f);
+        }
+
+        void HandleWater()
+        {
+            _player.ChangeState(PlayerStates.SWIM, 0.1f);
         }
     }
 }

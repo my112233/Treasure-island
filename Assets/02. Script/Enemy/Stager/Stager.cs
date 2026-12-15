@@ -96,7 +96,7 @@ public class Stager : ModuleOwner, IKillable, IAttackable
 
     public void Attack()
     {
-        PoolableBullet evt = CreateEvent.PoolableBullet.InitData(_elecBall, firePos.position, angle-90f);
+        PoolableBullet evt = CreateEvent.PoolableBullet.InitData(_elecBall, firePos.position, angle-90f, false);
         createChannel.RaiseEvent(evt);
     }
 

@@ -62,8 +62,8 @@ namespace _02._Script.CoreSystem
         {
             IPoolableBullet bullet = poolManager.Pop<IPoolableBullet>(evt.ItemData);
             bullet.onEffectEnd += HandleEffectEnd;
-
-            bullet.Show(evt.Position, evt.Angle);
+  
+            bullet.Show(evt.Position, evt.Angle, evt.IsFlip);
         }
 
         private void HandleEffectEnd(IPoolable effect)

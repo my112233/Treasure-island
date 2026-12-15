@@ -24,12 +24,39 @@ public class PlayerThrowAction : MonoBehaviour, IModule
         _grabModule = _owner.GetModule<IGrabModule>();
     }
 
-    public void SpearCocoThrowAction()
+    public void ThrowAction(string enemyName)
+    {
+        switch (enemyName)
+        {
+            case "SpearCoco":
+                {
+                    SpearCocoThrowAction();
+                    break;
+                }
+            case "Ron":
+                {
+                    RonThrowAction();
+                    break;
+                }
+        }
+    }
+
+    void SpearCocoThrowAction()
     {
         currentEnemyRenderer = cathEnemyPos.GetComponentInChildren<SpriteRenderer>();
         currentEnemyRenderer.enabled = false;
         _renderer.PlayClipToString("SpearCocoThrowAction", 0.01f, 0);
         Vector2 dir = new Vector2(_owner.transform.right.x * 12, 2);
+        _rigid.AddForce(dir, ForceMode2D.Impulse);
+        StartCoroutine(WaitForSecond(1f));
+    }
+
+    void RonThrowAction()
+    {
+        currentEnemyRenderer = cathEnemyPos.GetComponentInChildren<SpriteRenderer>();
+        currentEnemyRenderer.enabled = false;
+        _renderer.PlayClipToString("RonThrowAction", 0.01f, 0);
+        Vector2 dir = new Vector2(0, 10);
         _rigid.AddForce(dir, ForceMode2D.Impulse);
         StartCoroutine(WaitForSecond(1f));
     }

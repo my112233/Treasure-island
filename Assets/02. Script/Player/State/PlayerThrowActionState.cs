@@ -12,7 +12,7 @@ namespace _02._Script.Player.State
         public override void Enter(float transitionDuration, int layerIndex = 0)
         {
             _runModule.MoveLock(true);
-            _thorwAction.SpearCocoThrowAction();
+            _thorwAction.ThrowAction(_grabModule.CatchedEnemy.ThrowActionSO.EnemyName);
             _thorwAction.OnActionEnd += HandleEndThrow;
         }
 

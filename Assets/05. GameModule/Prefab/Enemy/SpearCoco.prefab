@@ -320,6 +320,7 @@ MonoBehaviour:
   dropCoin: {fileID: 11400000, guid: 764673068bcadda4cb5354e856b36f13, type: 2}
   createChannel: {fileID: 11400000, guid: 94cc1eef89df0204ba16c451b22d373f, type: 2}
   <IsThrowAction>k__BackingField: 1
+  <ThrowActionSO>k__BackingField: {fileID: 11400000, guid: e8c92c4d7e1b1954ba288c4265646ce9, type: 2}
   _checkerTrm: {fileID: 3759392087117210531}
   _checkerSize: {x: 6.96, y: 2.8}
   _playerLayer:
@@ -372,6 +373,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_02._Script.AgentModule.AgentGroundChecker
   _groundCheckerRadius: 0.35
+  _groundChekcerSize: {x: 0, y: 0}
+  shape: 0
   _groundLayer:
     serializedVersion: 2
     m_Bits: 64

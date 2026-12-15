@@ -23,8 +23,8 @@ namespace _02._Script.Player.State
             _prevAnim = SwimAnimation.NONE;
             if (_runModule.IsRunning == true)
             {
-                Debug.Log("EnterRun");
                 _swimModule.EnterRunWater(_runModule.MoveDir.x, _runModule.GetCurrentSpeed());
+                _currentAnim = SwimAnimation.SURFACE_RUN;
             }
             else
             {
@@ -137,12 +137,14 @@ namespace _02._Script.Player.State
         void HandleJump()
         {
             if (_swimModule.IsOnSurface == false) return;
+            if (_swimModule.MoveDirection.x != _runModule.MoveDir.x) _runModule.FlipXToSelf();
             _player.ChangeState(PlayerStates.JUMP, 0.1f);
         }
 
         void HandleEnterSurface()
         {
-            _swimModule.EnterRunWater(_swimModule.MoveDirection.x, _runModule.GetCurrentSpeed());
+            if (_runModule.IsRunning == true)
+                _swimModule.EnterRunWater(_swimModule.MoveDirection.x, _runModule.GetCurrentSpeed());
             if (_runModule.IsRunning == true)
             {
                 _currentAnim = SwimAnimation.SURFACE_RUN;

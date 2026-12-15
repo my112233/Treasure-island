@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class StageManager : MonoBehaviour
 {
+    [SerializeField] public WaterTilemap water;
     [field: SerializeField] public int StageId { get; private set; }
     [SerializeField] private GameEventChannelSO uiChannel;
     [Header("Transform")]
@@ -110,5 +111,5 @@ public class StageTransform
 public enum TransformType
 {
     GHOST,
-    TEST1
+    FIRE
 }

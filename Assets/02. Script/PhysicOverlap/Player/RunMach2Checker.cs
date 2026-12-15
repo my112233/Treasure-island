@@ -37,7 +37,7 @@ public class RunMach2Checker : AbstractChecker
         }
         foreach (Collider2D block in blocks)
         {
-            if (block.TryGetComponent(out CanBreakBlock canBreakBlock))
+            if (block.TryGetComponent(out CanBreakBlock canBreakBlock) && canBreakBlock.IsCanNotBreak == false)
             {
                 canBreakBlock.BlockBreak();
             }

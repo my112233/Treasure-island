@@ -12,8 +12,9 @@ namespace _02._Script.Enemy
     public abstract class AbstractEnemy : Agent, ICatchable, IKillable
     {
         [SerializeField] private PoolItemSO dropCoin;
-        [SerializeField] private GameEventChannelSO createChannel;
+        [SerializeField] protected GameEventChannelSO createChannel;
         [field:SerializeField] public bool IsThrowAction { get; private set; }
+        [field: SerializeField] public ThrowActionSO ThrowActionSO { get; private set; }
         public BehaviorGraphAgent BtAgent { get; private set; }
         public AgentRenderer AgentRenderer { get; private set; }
         public StateChannel StateChannel { get; private set; }

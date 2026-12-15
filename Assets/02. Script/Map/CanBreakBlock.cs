@@ -10,6 +10,8 @@ public class CanBreakBlock : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] private PoolItemSO brokenParticle;
     [SerializeField] private GameEventChannelSO createChannel;
+    [field:SerializeField] public bool IsCanNotBreak { get; private set; }
+    [field: SerializeField] public BlockTag BlockTag { get; private set; } = BlockTag.None;
 
     private float xDirection;
     private bool isThrowing = false;
@@ -65,7 +67,7 @@ public class CanBreakBlock : MonoBehaviour
 
     public void ThrowBlock(float direction)
     {
-        if (blockType == CanBreakBlockType.Metal) return;
+        if (blockType == CanBreakBlockType.Metal || BlockTag != BlockTag.None) return;
         cheker.StartCheck();
         isThrowing = true;
         _rigid.gravityScale = 3;
@@ -106,4 +108,11 @@ public enum CanBreakBlockType
     Mini,
     Big,
     Metal
+}
+
+public enum BlockTag
+{
+    None,
+    Ice,
+    Fire,
 }

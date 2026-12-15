@@ -23,7 +23,7 @@ public class ElecBall : AbstractMonoPoolable, IPoolableBullet
         _rigid.linearVelocity = transform.right * _speed;
     }
 
-    public void Show(Vector3 position, float angle)
+    public void Show(Vector3 position, float angle, bool isFlip)
     {
         transform.position = position;
         transform.rotation = Quaternion.Euler(0, 0, angle);

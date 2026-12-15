@@ -79,6 +79,7 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
 
         IsOnSurface = _surfaceMode && nearSurface;
         IsInWater = true;
+        _isRunning = false;
         _originGravity = _rigid.gravityScale;
         _rigid.gravityScale = 0f;
         _surfaceY = surfaceY;
@@ -141,7 +142,6 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
         Vector2 target = MoveDirection * swimSpeed;
         if (_isRunning == true && IsOnSurface == true)
         {
-            Debug.Log(_isRunning);
             target.x = _runMoveDirX * _runSpeed;
         }
 
@@ -175,15 +175,16 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
 
     public void EnterRunWater(float moveDir, float runSpeed)
     {
+        Debug.Log("EnterRunWater");
         _isRunning = true;
         _runMoveDirX = moveDir;
-        //if (_runMoveDirX == 0)
-        //{
-        //    if (_owner.transform.rotation.y == 0)
-        //        _runMoveDirX = 1;
-        //    else
-        //        _runMoveDirX = -1;
-        //}
+        if (_runMoveDirX == 0)
+        {
+            if (_owner.transform.rotation.y == 0)
+                _runMoveDirX = 1;
+            else
+                _runMoveDirX = -1;
+        }
         _runSpeed = runSpeed;
     }
 }

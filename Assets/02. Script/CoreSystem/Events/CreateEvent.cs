@@ -48,12 +48,14 @@ namespace _02._Script.CoreSystem.Events
         public PoolItemSO ItemData { get; private set; }
         public Vector2 Position { get; private set; }
         public float Angle { get; private set; }
+        public bool IsFlip;
 
-        public PoolableBullet InitData(PoolItemSO itemData, Vector2 position, float angle)
+        public PoolableBullet InitData(PoolItemSO itemData, Vector2 position, float angle, bool isFlip)
         {
             ItemData = itemData;
             Position = position;
             Angle = angle;
+            IsFlip = isFlip;
             return this;
         }
     }

@@ -3,7 +3,12 @@ using UnityEngine;
 
 public class RunWalllChecker : AbstractChecker
 {
+    [SerializeField] private float _ceilingAngle = 135f;
+    [SerializeField] private float _skin = 0.05f;
+    [SerializeField] private float _shrink = 0.9f;
+
     private Rigidbody2D _rigid;
+    private readonly RaycastHit2D[] _hits = new RaycastHit2D[8];
 
     public override void InitializeOwner(GameObject owner)
     {
@@ -13,10 +18,28 @@ public class RunWalllChecker : AbstractChecker
 
     protected override void Checking()
     {
-        Collider2D col = Physics2D.OverlapBox(CheckerTrm.position, CheckerSize, 0f, TargetLayer);
+        Vector2 vel = _rigid != null ? _rigid.linearVelocity : Vector2.zero;
+        Vector2 dir = Vector2.up;
+        float dist = Mathf.Max(0f, vel.y) * Time.fixedDeltaTime + _skin;
 
-        if (col != null && !col.TryGetComponent(out PlatformEffector2D platform))
-            OnEvent();
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(TargetLayer);
+
+        int count = Physics2D.BoxCast(CheckerTrm.position, CheckerSize * _shrink, 0f,
+                                      dir, filter, _hits, dist);
+
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit2D hit = _hits[i];
+            if (hit.collider.gameObject == _owner || hit.collider.TryGetComponent(out PlatformEffector2D p)) continue;
+
+            float angle = Vector2.Angle(hit.normal, Vector2.up);
+            if (angle > _ceilingAngle)
+            {
+                OnEvent();
+                return;
+            }
+        }
     }
 
     private void OnDrawGizmos()
