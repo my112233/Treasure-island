@@ -14,6 +14,18 @@ TextureImporter:
   - first:
       213: 7180279859377007426
     second: Fire_Idle_3
+  - first:
+      213: 3010945105781686191
+    second: Fire_Idle_4
+  - first:
+      213: 3133600784592178450
+    second: Fire_Idle_5
+  - first:
+      213: -2082570719736753984
+    second: Fire_Idle_6
+  - first:
+      213: 4836434988610815702
+    second: Fire_Idle_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -81,7 +93,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 512
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -209,11 +221,99 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Fire_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf715cfe9609c920800000000000000
+      internalID: 3010945105781686191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d8081af49cc7b20800000000000000
+      internalID: 3133600784592178450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c0167ed6f83913e0800000000000000
+      internalID: -2082570719736753984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_Idle_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d60b636ff77e1340800000000000000
+      internalID: 4836434988610815702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: cc65506ac262ffa45be7edb07478f402
+    spriteID: 72ea0b96dba365e418ca1ae89d988027
     internalID: 0
     vertices: []
     indices: 
@@ -229,6 +329,10 @@ TextureImporter:
       Fire_Idle_1: 6556149116865652328
       Fire_Idle_2: -4158014920465013629
       Fire_Idle_3: 7180279859377007426
+      Fire_Idle_4: 3010945105781686191
+      Fire_Idle_5: 3133600784592178450
+      Fire_Idle_6: -2082570719736753984
+      Fire_Idle_7: 4836434988610815702
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
