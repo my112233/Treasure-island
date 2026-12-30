@@ -215565,7 +215565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapWarpPoint
   warpPos: {fileID: 99051784}
-  boundingShape: {fileID: 1084042056}
+  boundingShape: {fileID: 706847156}
   myMapParallax: {fileID: 0}
   myTrm: {fileID: 761776438}
   escapeLoot: {fileID: 0}
@@ -224247,7 +224247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileMapCover
   fadeDuration: 0.3
-  chaild: {fileID: 0}
+  chaild: {fileID: 244244596}
 --- !u!61 &1006888282
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -314788,9 +314788,9 @@ MonoBehaviour:
   lookaheadSmoothTime: 0.35
   followDampingX: 0.1
   baseSize: 5
-  zoomOutSize: 6.5
+  zoomOutSize: 5.5
   zoomOutTime: 0.3
-  zoomInTime: 0.8
+  zoomInTime: 0.3
 --- !u!4 &1555146656
 Transform:
   m_ObjectHideFlags: 0
@@ -316110,8 +316110,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1994272468}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &1718145762
-BoxCollider2D:
+--- !u!60 &1718145762
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -316144,7 +316144,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 21.796494, y: 21.989578}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -316154,8 +316154,15 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 137.99399, y: 57.982925}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: 90.8, y: 50.98}
+      - {x: -47.2, y: 50.98}
+      - {x: -47.2, y: -6.9953823}
+      - {x: 0.8360764, y: -6.995382}
+      - {x: 1, y: -21}
+      - {x: 90.8, y: -21}
+  m_UseDelaunayMesh: 1
 --- !u!1001 &1721189073
 PrefabInstance:
   m_ObjectHideFlags: 0
