@@ -3,6 +3,7 @@ using System.Collections;
 using _02._Script.AgentModule;
 using _02._Script.AgentModule.ModuleSystem;
 using _02._Script.AgentModule.Render;
+using _02._Script.CameraSystem;
 using UnityEngine;
 
 namespace _02._Script.Player
@@ -302,6 +303,7 @@ namespace _02._Script.Player
             _isMach2 = true;
             runMach2Checker.StartCheck();
             CurrentMove = ActiveEnumMove.MACH2OVER;
+            PlayerCameraRig.Instance.ZoomOut();
         }
 
         private void EndMach2()
@@ -312,10 +314,15 @@ namespace _02._Script.Player
             _isMach2 = false;
             runMach2Checker.StopCheck();
             CurrentMove = ActiveEnumMove.MACH1;
+            PlayerCameraRig.Instance.ZoomIn();
         }
 
         public void MoveLock(bool value)
         {
+            if (value == true)
+            {
+                StopAllCoroutines();
+            }
             isLock = value;
         }
 

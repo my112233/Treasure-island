@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/01. Scenes/Stage2.unity
     guid: 520a773a185f8834998a71593f36b439
   - enabled: 0
-    path: Assets/01. Scenes/Test.unity
+    path: Assets/01. Scenes/Stage3.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}

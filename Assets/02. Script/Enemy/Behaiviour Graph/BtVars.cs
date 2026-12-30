@@ -11,5 +11,6 @@ namespace _02._Script.Enemy.Behaiviour_Graph
         public const string CHangeDeathChannel  = "ChangeDeathChannel";
         public const string ChangeAttackChannel = "ChangeAttackChannel";
         public const string ChangeRespawnChannel = "ChangeRespawnChannel";
+        public const string ChangeIdleChannel = "ChangeIdleChannel";
     }
 }

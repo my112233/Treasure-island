@@ -25,6 +25,7 @@ public class FireTransformation : Agent, ITransformation
     private FireJumpModule _jumpModule;
     private float _xDirection = 0;
     private bool _isWater;
+    private bool _isBombJumping = false;
 
     protected override void InitializeComponents()
     {
@@ -40,6 +41,7 @@ public class FireTransformation : Agent, ITransformation
         _wallChecker.StartCheck();
         _wallChecker.OnChecked += ChangeXDirection;
         InputSystem.OnJumpKeyPressed += Jump;
+        _jumpModule.OnLandingGround += Landing;
         _xDirection = transform.rotation.y == 0 ? 1 : -1;
         _isWater = false;
         _wallChecker.InitializeOwner(gameObject);
@@ -50,6 +52,7 @@ public class FireTransformation : Agent, ITransformation
         _wallChecker.StopCheck();
         _wallChecker.OnChecked -= ChangeXDirection;
         InputSystem.OnJumpKeyPressed -= Jump;
+        _jumpModule.OnLandingGround -= Landing;
     }
 
     private void FixedUpdate()
@@ -86,11 +89,13 @@ public class FireTransformation : Agent, ITransformation
 
     void SetVelocity()
     {
+        if (_isBombJumping == true) return;
         _velocity.Set(_xDirection * _speed, _rigid.linearVelocityY);
     }
 
     void CharacterMove()
     {
+        if (_isBombJumping == true) return;
         _rigid.linearVelocity = _velocity;
     }
 
@@ -132,5 +137,24 @@ public class FireTransformation : Agent, ITransformation
     {
         Gizmos.color = Color.orange;
         Gizmos.DrawWireCube(transform.position, _chekcerSize);
+    }
+
+    public void BombJump(float power)
+    {
+        _jumpModule.StartBounce();
+        _isBombJumping = true;
+        _rigid.linearVelocityX = 0;
+        float TargetY = transform.position.y + power;
+        float h = TargetY - transform.position.y;
+        _rigid.gravityScale = 1;
+        float g = Mathf.Abs(Physics2D.gravity.y) * _rigid.gravityScale;
+        float v = Mathf.Sqrt(2f * g * h);
+        _rigid.linearVelocityY = v;
+    }
+
+    void Landing()
+    {
+        _isBombJumping = false;
+        _rigid.gravityScale = 2;
     }
 }

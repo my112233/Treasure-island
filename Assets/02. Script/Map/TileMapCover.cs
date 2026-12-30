@@ -22,11 +22,19 @@ public class TileMapCover : MonoBehaviour
         {
             StartFade(0);
         }
+        else if (collision.TryGetComponent(out ITransformation transform))
+        {
+            StartFade(0);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.TryGetComponent(out PlayerController player))
+        {
+            StartFade(1);
+        }
+        else if (collision.TryGetComponent(out ITransformation transform))
         {
             StartFade(1);
         }

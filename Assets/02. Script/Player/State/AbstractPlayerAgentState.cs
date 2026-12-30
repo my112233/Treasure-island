@@ -15,6 +15,7 @@ namespace _02._Script.Player.State
         protected PlayerInAirAction _airAction;
         protected PlayerThrowAction _thorwAction;
         protected ISwimModule _swimModule;
+        protected PlayerLaunchModule _launchModule;
 
         protected const float INPUT_DEADZONE = 0.1f;
 
@@ -31,6 +32,7 @@ namespace _02._Script.Player.State
             _airAction = agent.GetModule<PlayerInAirAction>();
             _thorwAction = agent.GetModule<PlayerThrowAction>();
             _swimModule = agent.GetModule<ISwimModule>();
+            _launchModule = agent.GetModule<PlayerLaunchModule>();
         }
 
         protected void PressAttack()

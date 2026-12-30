@@ -31,6 +31,9 @@ namespace _02._Script.Player.State
                         ClearEnter(); break;
                 case DontActionType.STOP:
                         StopEnter(); break;
+                case DontActionType.THROW:
+                        ThrowEnter(); break;
+
             }
         }
 
@@ -39,6 +42,7 @@ namespace _02._Script.Player.State
             _playerJump.OnLandingGround -= HandleLandingGround;
             StageManager.Instance.OnEndTransform -= HandleEndTransform;
             _playerJump.OnLandingGround -= HandleLandingGroundToIdle;
+            _playerJump.OnLandingGround -= HandleLandingThrow;
             if (_isStop == true)
                 _runModule.MoveLock(false);
             base.Exit();
@@ -82,6 +86,13 @@ namespace _02._Script.Player.State
             _playerJump.OnLandingGround += HandleLandingGroundToIdle;
         }
 
+        void ThrowEnter()
+        {
+            _playerJump.SetAirGravityScale();
+            _launchModule.OnLaunchEnd += HandleLandingThrow;
+            _isStop = true;
+        }
+
         void ClearEnter()
         {
             _runModule.MoveLock(true);
@@ -101,7 +112,17 @@ namespace _02._Script.Player.State
 
         void HandleLandingGroundToIdle()
         {
-            _player.ChangeState(PlayerStates.IDLE, 0.1f);
+            if (_groundChecker.IsGrounded == true)
+                _player.ChangeState(PlayerStates.IDLE, 0.1f);
+            else
+            {
+                _player.ChangeState(PlayerStates.FALL, 0.1f);
+            }
+        }
+
+        void HandleLandingThrow()
+        {
+            ChangeMove();
         }
 
         void HandleEndTransform()
@@ -127,6 +148,7 @@ namespace _02._Script.Player.State
         DEAD,
         TRANSFORMATIONS,
         CLEAR,
-        STOP
+        STOP,
+        THROW
     }
 }

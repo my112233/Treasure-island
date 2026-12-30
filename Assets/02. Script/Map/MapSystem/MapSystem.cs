@@ -1,3 +1,4 @@
+using _02._Script.CameraSystem;
 using _02._Script.Player;
 using DG.Tweening;
 using GGMLib.EventChannelSystem;
@@ -12,6 +13,10 @@ public class MapSystem : MonoBehaviour
     [SerializeField] private List<MapWarpPoint> _warpPointList;
     [SerializeField] private CanvasGroup fadeIn;
     [SerializeField] private GameEventChannelSO _mapChannel;
+    [SerializeField] private PlayerCameraRig _cameraPos;
+
+    private const float SnapTime = 0.1f;
+    private const float BlackHoldTime = 0.15f;
 
     private MapWarpPoint prevMap;
     private MapWarpPoint currentMap;
@@ -40,10 +45,11 @@ public class MapSystem : MonoBehaviour
     {
         foreach (var item in _warpPointList)
         {
-            if (item == null) return;
+            if (item == null) continue;
             item.OnPlayerChecked -= WarpStart;
         }
-        StageManager.Instance.OnTimeUp -= TimeUp;
+        if (StageManager.Instance != null)
+            StageManager.Instance.OnTimeUp -= TimeUp;
     }
 
     void WarpStart(MapWarpPoint warpPos, GameObject player)
@@ -56,14 +62,23 @@ public class MapSystem : MonoBehaviour
         Sequence sequence = DOTween.Sequence();
         sequence.Append(fadeIn.DOFade(1f, 0.3f));
         sequence.AppendCallback(Warp);
+        sequence.AppendInterval(BlackHoldTime);
         sequence.Append(fadeIn.DOFade(0f, 0.3f));
     }
 
     void Warp()
     {
+        Vector3 warpPosition = currentMap.myTrm.position;
+
+        _player.transform.position = warpPosition;
+        if (_player.TryGetComponent(out Rigidbody2D rigid))
+            rigid.position = warpPosition;
+        GameManager.Instance.PopoTrm.position = warpPosition;
+
         confiner2D.BoundingShape2D = currentMap.boundingShape;
-        _player.gameObject.transform.position = currentMap.myTrm.position;
-        GameManager.Instance.PopoTrm.position = currentMap.myTrm.position;
+        confiner2D.InvalidateBoundingShapeCache();
+
+        _cameraPos.SnapToPlayer(SnapTime);
 
         prevMap.myMapParallax.SetParallaxesScoroll(false);
         currentMap.myMapParallax.SetParallaxesScoroll(true);
@@ -74,8 +89,6 @@ public class MapSystem : MonoBehaviour
             currentMap.mapDeleteSystem.DeleteStart();
         }
 
-        confiner2D.InvalidateBoundingShapeCache();
-        cinamachineCamera.PreviousStateIsValid = false;
         OnMapChanged?.Invoke(currentMap.escapeLoot);
         MapChangeEnd evt = new MapChangeEnd();
         _mapChannel.RaiseEvent(evt);

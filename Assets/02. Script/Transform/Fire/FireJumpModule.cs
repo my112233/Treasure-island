@@ -162,4 +162,10 @@ public class FireJumpModule : MonoBehaviour, IModule
         _isBouncing = false;
         OnLandingGround?.Invoke();
     }
+
+    public void StartBounce()
+    {
+        _isBouncing = true;
+        _wasGround = true;
+    }
 }

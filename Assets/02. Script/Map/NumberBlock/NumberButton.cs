@@ -17,14 +17,16 @@ public class NumberButton : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (pressed) return;
-        if (!other.gameObject.TryGetComponent(out PlayerController player)) return;
-
-        _renderer.sprite = offSprite;
-        pressed = true;
-
-        foreach (NumberBlock block in blocks)
+        if (other.gameObject.TryGetComponent(out PlayerController player) 
+            || other.gameObject.TryGetComponent(out ITransformation transform))
         {
-            block.Toggle();
+            _renderer.sprite = offSprite;
+            pressed = true;
+
+            foreach (NumberBlock block in blocks)
+            {
+                block.Toggle();
+            }
         }
     }
 }

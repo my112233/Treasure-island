@@ -182,5 +182,10 @@ namespace _02._Script.Enemy
             transform.position = spawnTrm.position;
             _rigid.AddForceY(4, ForceMode2D.Impulse);
         }
+
+        protected void SetIsThrowing(bool value)
+        {
+            IsThrowing = value;
+        }
     }
 }
