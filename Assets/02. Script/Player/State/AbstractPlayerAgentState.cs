@@ -21,6 +21,7 @@ namespace _02._Script.Player.State
 
         protected static Vector2 _airActonMoveDir;
         protected static bool _isMinSideAction;
+        protected static bool _isCanKickJump;
         
         protected AbstractPlayerAgentState(Agent agent, ActionAnim[] actionAnims) : base(agent, actionAnims)
         {

@@ -53,7 +53,15 @@ namespace _02._Script.Player.State
             }
             else
             {
-                PressAttack();
+                if ((_moveDir == Vector2.left || _moveDir == Vector2.right) && _isCanKickJump == true)
+                {
+                    _player.Rigid.linearVelocityY = 0;
+                    _airActonMoveDir = _moveDir;
+                    _isMinSideAction = true;
+                    _player.ChangeState(PlayerStates.AIRACTION, 0.1f);
+                }
+                else
+                    PressAttack();
             }
         }
 

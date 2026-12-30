@@ -2,7 +2,6 @@ using _02._Script.AgentModule.ModuleSystem;
 using UnityEngine;
 using System;
 using _02._Script.Player;
-using _02._Script.AgentModule.Render;
 using System.Collections;
 
 public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
@@ -17,6 +16,16 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
     [SerializeField] private float surfaceSnapRange = 0.4f;
     [SerializeField] private float maxRiseSpeed = 4f;       // 떠오를 때 최대 속도
     [SerializeField] private float maxEnterSinkSpeed = 5f;  // 입수 시 가라앉는 최대 속도
+    [Header("Spin")]
+    [SerializeField] private float spinStopTime = 0.1f;  // 최소 정지 시간
+    [SerializeField] private float spinWaitTime = 0.5f;  // 방향 입력을 기다리는 시간
+    [SerializeField] private float dashSpeed = 18f;
+    [SerializeField] private float dashDrag = 25f;       // 클수록 빨리 느려짐
+    [SerializeField] private float surfaceJumpRate = 0.5f; // 남은 힘을 점프로 바꾸는 비율
+    [SerializeField] private float minSurfaceJump = 7f;
+    [SerializeField] private float maxSurfaceJump = 15f;
+
+
     private bool _surfaceMode;
     [field: SerializeField] public WaterTilemap Water { get; private set; }
 
@@ -31,12 +40,20 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
     private Rigidbody2D _rigid;
     private bool prevIsInSurface = false;
     private bool _isRunning = false;
+    private enum SpinStep { None, Wait, Dash }
+    private SpinStep _spinStep;
+    private float _spinTimer, _curDashSpeed;
+    private Vector2 _dashDir;
     public bool IsInWater { get; private set; }
     public bool IsOnSurface { get; private set; }
+    public bool IsSpinning => _spinStep != SpinStep.None;
     public event Action OnEnterWater;
     public event Action OnExitWater;
     public event Action OnEnterSurface;
     public event Action OnExitSurface;
+    public event Action OnSpinEnd;
+    public event Action<Vector2> OnDashStart;
+    public event Action<float> OnSurfaceJump;
 
     public void Initialize(ModuleOwner owner)
     {
@@ -94,6 +111,7 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
         _rigid.gravityScale = _originGravity;
         _isRunning = false;
         _runMoveDirX = 0;
+        _spinStep = SpinStep.None;
         OnExitWater?.Invoke();
     }
 
@@ -137,6 +155,7 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
         if (IsOnSurface == false && prevIsInSurface == true)
             StartCoroutine(StartExitSurface());
         prevIsInSurface = IsOnSurface;
+        if (IsSpinning) { UpdateSpin(); return; }
 
         Vector2 v = _rigid.linearVelocity;
         Vector2 target = MoveDirection * swimSpeed;
@@ -186,5 +205,60 @@ public class PlayerSwimModule : MonoBehaviour, ISwimModule, IModule
                 _runMoveDirX = -1;
         }
         _runSpeed = runSpeed;
+    }
+
+    public void StartSpin()
+    {
+        if (!IsInWater || _spinStep == SpinStep.Wait) return;
+        _spinStep = SpinStep.Wait;
+        _spinTimer = 0f;
+    }
+
+    private void UpdateSpin()
+    {
+        if (_spinStep == SpinStep.Wait)
+        {
+            _velocity = Vector2.zero; // 딱 멈춤
+            _spinTimer += Time.fixedDeltaTime;
+
+            if (_spinTimer >= spinStopTime && MoveDirection != Vector2.zero)
+            {
+                _dashDir = MoveDirection.normalized;
+                if (IsOnSurface && _dashDir.y > 0) _dashDir.y = 0;
+                if (_dashDir == Vector2.zero) { EndSpin(); return; } // 수면에서 위키만 누른 경우
+
+                _curDashSpeed = dashSpeed;
+                _spinStep = SpinStep.Dash;
+                OnDashStart?.Invoke(_dashDir); // 돌진마다 딱 한 번
+            }
+            else if (_spinTimer >= spinWaitTime)
+                EndSpin();
+            return;
+        }
+
+        // 수면 위로 튀어나가지 않게
+        bool reachedSurface = _rigid.position.y >= _surfaceY - surfaceOffset - surfaceSnapRange;
+        if (reachedSurface && _dashDir.y > 0)
+        {
+            float remain = _curDashSpeed * _dashDir.y;
+            float power = Mathf.Clamp(remain * surfaceJumpRate, minSurfaceJump, maxSurfaceJump);
+
+            IsOnSurface = true;
+            _spinStep = SpinStep.None;
+            OnSurfaceJump?.Invoke(power);
+            return;
+        }
+
+        _velocity = _dashDir * _curDashSpeed;
+        _curDashSpeed = Mathf.MoveTowards(_curDashSpeed, swimSpeed, dashDrag * Time.fixedDeltaTime);
+
+        if (_curDashSpeed <= swimSpeed || _dashDir == Vector2.zero)
+            EndSpin();
+    }
+
+    private void EndSpin()
+    {
+        _spinStep = SpinStep.None;
+        OnSpinEnd?.Invoke();
     }
 }

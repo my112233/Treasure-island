@@ -37,6 +37,10 @@ namespace _02._Script.Player.State
             _player.InputSystem.OnJumpKeyPressed += HandleJump;
             _swimModule.OnEnterSurface += HandleEnterSurface;
             _swimModule.OnExitSurface += HandleExitSurface;
+            _player.InputSystem.OnAttackKeyPressed += HandleAttackKeyPress;
+            _swimModule.OnSpinEnd += HandleSpinEnd;
+            _swimModule.OnDashStart += HandleDashStart;
+            _swimModule.OnSurfaceJump += HandleSurfaceJump;
 
             HandleMoveChanged(_player.InputSystem.MovementInput);
         }
@@ -94,6 +98,34 @@ namespace _02._Script.Player.State
                         _prevAnim = SwimAnimation.UNDER_DOWN;
                         break;
                     }
+                case SwimAnimation.SPIN:
+                    {
+                        if (_prevAnim == SwimAnimation.SPIN) return;
+                        _renderer.PlayClipToString("Swim_Spin", 0.1f, 0);
+                        _prevAnim = SwimAnimation.SPIN;
+                        break;
+                    }
+                case SwimAnimation.DASH_SIDE:
+                    {
+                        if (_prevAnim == SwimAnimation.DASH_SIDE) return;
+                        _renderer.PlayClipToString("Super_Swim_Start_Side", 0f, 0f);
+                        _prevAnim = SwimAnimation.DASH_SIDE;
+                        break;
+                    }
+                case SwimAnimation.DASH_DOWN:
+                    {
+                        if (_prevAnim == SwimAnimation.DASH_DOWN) return;
+                        _renderer.PlayClipToString("Super_Swim_Start_Down", 0f, 0f);
+                        _prevAnim = SwimAnimation.DASH_DOWN;
+                        break;
+                    }
+                case SwimAnimation.DASH_UP:
+                    {
+                        if (_prevAnim == SwimAnimation.DASH_UP) return;
+                        _renderer.PlayClipToString("Super_Swim_Start_Up", 0f, 0f);
+                        _prevAnim = SwimAnimation.DASH_UP;
+                        break;
+                    }
             }
         }
 
@@ -110,11 +142,17 @@ namespace _02._Script.Player.State
             _player.InputSystem.OnJumpKeyPressed -= HandleJump;
             _swimModule.OnEnterSurface -= HandleEnterSurface;
             _swimModule.OnExitSurface -= HandleExitSurface;
+            _player.InputSystem.OnAttackKeyPressed -= HandleAttackKeyPress;
+            _swimModule.OnSpinEnd -= HandleSpinEnd;
+            _swimModule.OnDashStart -= HandleDashStart;
+            _swimModule.OnSurfaceJump -= HandleSurfaceJump;
         }
 
         void HandleMoveChanged(Vector2 movementKey)
         {
             _swimModule.SetMoveDirection(movementKey);
+            _moveDir = movementKey;
+            if (_swimModule.IsSpinning) return;
             if (_swimModule.IsOnSurface == false)
             {
                 if (movementKey == Vector2.zero)
@@ -131,7 +169,6 @@ namespace _02._Script.Player.State
             else if (_runModule.IsRunning == false)
                 _currentAnim = SwimAnimation.SURFACE_IDLE;
 
-            _moveDir = movementKey;
         }
 
         void HandleJump()
@@ -145,6 +182,7 @@ namespace _02._Script.Player.State
         {
             if (_runModule.IsRunning == true)
                 _swimModule.EnterRunWater(_swimModule.MoveDirection.x, _runModule.GetCurrentSpeed());
+            if (_swimModule.IsSpinning) return;
             if (_runModule.IsRunning == true)
             {
                 _currentAnim = SwimAnimation.SURFACE_RUN;
@@ -161,6 +199,7 @@ namespace _02._Script.Player.State
 
         void HandleExitSurface()
         {
+            if (_swimModule.IsSpinning) return;
             if (_moveDir == Vector2.zero)
                 _currentAnim = SwimAnimation.UNDER_IDLE;
             else if (_moveDir == Vector2.down)
@@ -169,6 +208,32 @@ namespace _02._Script.Player.State
                 _currentAnim = SwimAnimation.UNDER_UP;
             else
                 _currentAnim = SwimAnimation.UNDER_SIDE;
+        }
+
+        void HandleAttackKeyPress()
+        {
+            _swimModule.StartSpin();
+            _currentAnim = SwimAnimation.SPIN;
+        }
+        void HandleDashStart(Vector2 dir)
+        {
+            if (dir.x != 0) _currentAnim = SwimAnimation.DASH_SIDE; // 대각선도 Side
+            else if (dir.y > 0) _currentAnim = SwimAnimation.DASH_UP;
+            else _currentAnim = SwimAnimation.DASH_DOWN;
+        }
+
+        void HandleSpinEnd()
+        {
+            if (_swimModule.IsOnSurface) HandleEnterSurface();
+            else HandleExitSurface();
+        }
+
+        void HandleSurfaceJump(float power)
+        {
+            if (_swimModule.MoveDirection.x != _runModule.MoveDir.x) _runModule.FlipXToSelf();
+            _isCanKickJump = true;
+            _player.ChangeState(PlayerStates.JUMP, 0.1f);
+            _player.Rigid.linearVelocityY = power;
         }
     }
 
@@ -181,6 +246,10 @@ namespace _02._Script.Player.State
         UNDER_SIDE,
         UNDER_UP,
         UNDER_DOWN,
+        SPIN,
+        DASH_SIDE,
+        DASH_UP,
+        DASH_DOWN,
         NONE
     }
 }

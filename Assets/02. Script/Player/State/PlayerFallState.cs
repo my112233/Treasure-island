@@ -23,6 +23,7 @@ namespace _02._Script.Player.State
 
         public override void Exit()
         {
+            _isCanKickJump = false;
             _playerJump.OnLandingGround -= HandleLanding;
             _player.InputSystem.OnMovementChange -= HandleMoveChanged;
             _player.InputSystem.OnAttackKeyPressed -= HandleAttack;
@@ -66,7 +67,15 @@ namespace _02._Script.Player.State
             }
             else
             {
-                PressAttack();
+                if ((_moveDir == Vector2.left || _moveDir == Vector2.right) && _isCanKickJump == true)
+                {
+                    _player.Rigid.linearVelocityY = 0;
+                    _airActonMoveDir = _moveDir;
+                    _isMinSideAction = true;
+                    _player.ChangeState(PlayerStates.AIRACTION, 0.1f);
+                }
+                else
+                    PressAttack();
             }
         }
 

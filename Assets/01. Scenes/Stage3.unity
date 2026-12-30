@@ -320445,6 +320445,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 165862890554156520, guid: d3ef77c0289113e498aecb300db4bf83, type: 3}
+      propertyPath: dashDrag
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 165862890554156520, guid: d3ef77c0289113e498aecb300db4bf83, type: 3}
+      propertyPath: dashSpeed
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 165862890554156520, guid: d3ef77c0289113e498aecb300db4bf83, type: 3}
+      propertyPath: surfaceJumpRate
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 165862890554156520, guid: d3ef77c0289113e498aecb300db4bf83, type: 3}
       propertyPath: <Water>k__BackingField
       value: 
       objectReference: {fileID: 1487016520}
